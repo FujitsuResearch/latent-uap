@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This repository contains the code implementation for the paper *"Latent-conditioned Parameterized Quantum Circuits as Universal Approximators for Distributions over Quantum States"*. The codebase provides tools and scripts to replicate the experiments described in the paper, focusing on learning quantum data distributions using the Latent Paramterized Quantum Circuits (LPQCs) framework.
+This repository contains the code implementation for the paper *"Latent-conditioned Parameterized Quantum Circuits as Universal Approximators for Distributions over Quantum States"*. The codebase provides tools and scripts to replicate the experiments described in the paper, focusing on learning quantum data distributions using the Latent Parameterized Quantum Circuits (LPQCs) framework.
 
 ## Repository Structure
 
@@ -10,7 +10,7 @@ The codebase is organized into the following modules:
 
 - **data**: Utility functions for generating quantum data used in the experiments.
 - **model**: JAX-based implementation of the LPQC class (flow_jax), including training utility functions.
-- **utils**: Utility functions for implementing quantum circuits using TensorCircuit, computing Wasserstein distances, and Classical Shadows Kerne-based distance.
+- **utils**: Utility functions for implementing quantum circuits using TensorCircuit, computing Wasserstein distances, and Classical Shadows Kernel-based distance.
 - **main**: Scripts `main_gen_demo.py` for generating multi-clustered quantum states and QM9 quantum states.
 - **datasets**: Directory containing filtered data from the QM9 dataset.
 - **postprocess**: Functions for plotting and analyzing experimental results.
@@ -40,7 +40,7 @@ Two scripts are provided to replicate the experiments described in the paper:
    sh runscripts/demo_train_multi_cluster.sh
    ```
 
-   To train the model with a quantum generative model baseline first L/2 layers use random parameters (sampled from a prior distribution with modes), followed by L/2 layers of the same hardware-efficient ansatz with trainable parameters.
+   To train the model with a quantum generative model baseline, the first L/2 layers use random parameters (sampled from a prior distribution with modes), followed by L/2 layers of the same hardware-efficient ansatz with trainable parameters.
 
     ```bash
     sh runscripts/demo_rand_baseline.sh
@@ -70,14 +70,14 @@ Two scripts are provided to replicate the experiments described in the paper:
     We also implement the paper "QVAE-Mole: The Quantum VAE with Spherical Latent Variable Learning for 3-D Molecule Generation" (NeurIPS2024) to compare with our method.
     https://openreview.net/forum?id=RqvesBxqDo&noteId=F7Zos3tCK9
 
-     To train QVAE-Mol mode with the same dataset (QM9 subset of 4236 molecules with 8 atoms and 2 rings, using 2000 for training), please run:
+     To train QVAE-Mol model with the same dataset (QM9 subset of 4236 molecules with 8 atoms and 2 rings, using 2000 for training), please run:
 
     ```bash
     sh runscripts/demo_QM9_MolQAE.sh
     ```
 
 3. **Verify Barren Plateau**:
-   To verify barren plateau in no-latent and latent PQC models, execute:
+   To verify the barren plateau in no-latent and latent PQC models, execute:
 
    ```bash
    sh runscripts/demo_check_BP_PQC.sh
@@ -100,20 +100,20 @@ To visualize and analyze the experimental results, navigate to the `postprocess`
   python postprocess/plot_demo_prior_qm9_7_2.py
   ```
 
-- For checking barren plateau of PQC:
+- For checking the barren plateau of PQC:
 
   ```bash
   python postprocess/plot_demo_BP_PQC.py
   python postprocess/plot_demo_BP_PQC_vs_qubits.py
   ```
 
-- For compare with classical LMLP:
+- For comparison with classical LMLP:
 
   ```bash
   python postprocess/plot_clusters_compare_classical.py
   ```
 
-- For compare between fidelity and superfidelity:
+- For comparing fidelity and superfidelity:
 
   ```bash
   python postprocess/plot_clusters_compare_metric.py
